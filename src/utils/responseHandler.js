@@ -4,6 +4,7 @@ const response =(res,statusCode,message,data)=>{
     }
     const responseObj={
         status:statusCode<400 ?'success' :'error',
+        statusCode:statusCode,
         message,
         data
     }
