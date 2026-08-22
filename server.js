@@ -2,6 +2,7 @@ import express from "express";
 import connectDB from "./src/config/dbConfig.js";
 import dotenv from "dotenv";
 import authRouter from "./src/routes/authRoutes.js";
+import meetRouter from "./src/routes/meetRoute.js";
 dotenv.config();
 const app =express();
 const PORT=process.env.PORT;
@@ -18,6 +19,7 @@ app.get("/",(req,res)=>{
 
 
 app.use('/api/auth',authRouter);
+app.use("/api/meet",meetRouter);
 app.listen(PORT,async()=>{
     await connectDB();
     console.log(`Server is running on port ${PORT}`)
