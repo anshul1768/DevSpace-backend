@@ -17,7 +17,7 @@ const register = async (req, res) => {
   const user = await User.findOne({ email });
 
   if (user) {
-    return response(res, 409, "User already exists", null);
+    return response(res, 409, 409, "User already exists", null);
   }
 
   //if no user exits.
@@ -55,15 +55,38 @@ const login = async (req, res) => {
     return response(res, 401, "pasword incorrect", null);
   }
   const token = await generateToken(user);
+  user.isVerified = true;
+  await user.save();
+  res.cookie("token", token, {
+    httpOnly: true,
+    secure: true,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
 
-  (res.cookie("token", token,
-    {
-      httpOnly: true,
-      secure: true,
-      maxAge: 7 * 24 * 60 * 60 * 1000
-    }
-));
-
-    return response(res,200,"User loggedIn successfully",user);
+  return response(res, 200, "User loggedIn successfully", user);
 };
-export { register ,login};
+
+const logout = async (req, res) => {
+  const user = req.user;
+
+  if (!user) {
+    return response(res, 404, "User not found", null);
+  }
+
+  try {
+    const existingUser = await User.findById(user._id);
+
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: true,
+    maxAge: 0,
+  });
+
+  return response(res,200,"Logout successful",null);
+  } catch (error) {
+    console.error(error);
+    return response(res,500,"Internal Server Error",null);
+  }
+};
+
+export { register, login, logout };
