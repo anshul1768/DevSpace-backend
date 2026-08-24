@@ -32,7 +32,9 @@ const createRoom = async (req, res) => {
 
 const joinRoom=async(req,res)=>{
     try {
-        const {user,roomId}=req.user;
+        const user=req.user;
+
+        const {roomId}=req.body
 
         if(!user){
             return response(res,404,"User not found",null);
