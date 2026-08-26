@@ -22,13 +22,15 @@ const roomSchema=mongoose.Schema({
     maxMembers:{
         type:Number,
         required:true,
-        limit:8,
+        min:1,
+        max:8,
     },
     description:{
         type:String,
+        trim:true,
     }
     
-})
+},{timestamps:true});
 
 
 const Room=mongoose.model("Room",roomSchema);

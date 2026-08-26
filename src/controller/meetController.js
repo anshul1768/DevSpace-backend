@@ -40,13 +40,15 @@ const joinRoom=async(req,res)=>{
             return response(res,404,"User not found",null);
         }
 
-        const roomExists=await Room.findById(roomId);
-
+        // const roomExists=await Room.find({roomId});(returns array that's why undefined h)
+        const roomExists=await Room.findOne({roomId})
 
         if(!roomExists){
             return response(res,404,"Room not found",null);
         }
-
+        // console.log("roomExists",roomExists);
+        // console.log("userId",user._id);
+        // console.log(typeof participants);
         roomExists.participants.push(user._id);
         await roomExists.save();
 
